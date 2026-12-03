@@ -5,7 +5,7 @@ const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const STORE='nucleo.progress.v1';
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus();$('#main').scrollIntoView();});
 let storageOK=true, progress={done:[], lab:false}, route='', lesson=null, lessonStep=0, quizCorrect=false, demoIndex=0, tourIndex=-1;
-try { const p=JSON.parse(localStorage.getItem(STORE)||'null'); if(p) progress={done:Array.isArray(p.done)?[...new Set(p.done.filter(id=>LESSONS.some(l=>l.id===id)))]:[],lab:p.lab===true}; localStorage.setItem(STORE,JSON.stringify(progress)); } catch { storageOK=false; }
+try { const p=JSON.parse(localStorage.getItem(STORE)||'null'); if(p) progress={done:Array.isArray(p.done)?[...new Set(p.done.filter(id=>LESSONS.some(l=>l.id===id)))]:[],lab:p.lab===true,achievements:{memory:p.achievements?.memory===true,paging:p.achievements?.paging===true}}; localStorage.setItem(STORE,JSON.stringify(progress)); } catch { storageOK=false; }
 const colors=['#d9edab','#bddcf6','#ffd3ac','#ddcef6','#f4bdd1','#a9e1d5','#f5e6a8','#c9d4ee'];
 const names={fcfs:'FCFS',sjf:'SJF',rr:'Round Robin',priority:'Prioridad'};
 const defaults=()=>[{id:'P1',arrival:0,burst:4,priority:2},{id:'P2',arrival:1,burst:3,priority:1},{id:'P3',arrival:2,burst:2,priority:3}];

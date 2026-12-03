@@ -35,7 +35,7 @@ Proyecto nuevo de Supabase: `tjxlxfeklbqlhhygtfpc`. Tablas:
 
 El esquema inicial está en `supabase/schema.sql` y las mejoras posteriores en `supabase/002_completion.sql`. La migración se aplica una sola vez en una base nueva. Las tres tablas tienen RLS y políticas que comprueban `auth.uid() = user_id`. El rol anónimo no tiene permiso de lectura. La aplicación utiliza la clave publicable, nunca service_role. El servidor protege las sesiones con cookies HttpOnly, cifradas y SameSite, y valida el origen de los cambios.
 
-El sitio publicado es https://nucleo-sop.netlify.app. Supabase debe conservar ese origen en Site URL y en Redirect URLs, junto a http://127.0.0.1:8080 para desarrollo. Un proyecto en pausa impide iniciar sesión y sincronizar; reanudarlo desde el panel y esperar a que indique Healthy. No desactivar la confirmación de correo para ocultar problemas de entrega.
+El sitio publicado es https://nucleo-sop.netlify.app. Supabase debe conservar ese origen en Site URL y en Redirect URLs, junto a http://127.0.0.1:8080 para desarrollo. Un proyecto en pausa impide iniciar sesión y sincronizar; reanudarlo desde el panel y esperar a que indique Healthy. No desactivar la confirmación de correo para ocultar problemas de entrega. Para confirmar o recuperar cuentas de estudiantes externos hay que configurar SMTP propio en Authentication → Emails → SMTP Settings; el servicio predeterminado de Supabase restringe los destinatarios al equipo del proyecto. Los usuarios con correo ya confirmado pueden iniciar sesión con su contraseña.
 
 ## Reglas y límites
 
